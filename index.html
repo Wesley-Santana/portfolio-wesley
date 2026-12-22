@@ -300,6 +300,7 @@ class Component extends DCLogic {
   lerIdioma() { try { const l = localStorage.getItem('uw-lang'); if (l === 'en' || l === 'pt') this.setState({ lang: l }); } catch (e) {} }
   componentDidMount() {
     this.lerIdioma();
+    try { if (window.self === window.top && !document.getElementById('uw-hero-h')) { const st = document.createElement('style'); st.id = 'uw-hero-h'; st.textContent = '#inicio{height:100vh!important;height:100svh!important;min-height:560px!important}'; document.head.appendChild(st); } } catch (e) {}
     this.checaVoltar = () => { try { const v = localStorage.getItem('uw-voltar'); if (!v) return; localStorage.removeItem('uw-voltar'); const [alvo, ts] = v.split('|'); const t = document.getElementById('trabalhos'); if (alvo === 'trabalhos' && t && Date.now() - Number(ts || 0) < 15000) t.scrollIntoView({ behavior: 'instant', block: 'start' }); } catch (e) {} };
     this.voltarTimer = setInterval(this.checaVoltar, 300); window.addEventListener('focus', this.checaVoltar); window.addEventListener('storage', this.checaVoltar); setTimeout(this.checaVoltar, 250);
     try { if (window.location.hash === '#trabalhos') setTimeout(() => { const t = document.getElementById('trabalhos'); if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 250); } catch (e) {}
